@@ -22,6 +22,7 @@ import { modeDragNote } from './drag_note';
 import { osmNode, osmWay } from '../osm';
 import * as Operations from '../operations/index';
 import { uiCmd } from '../ui/cmd';
+import { quickAddrMaybeFocus } from '../core/quick_addr_state';
 import {
     utilArrayIntersection, utilArrayUnion, utilDeepMemberSelector, utilEntityOrDeepMemberSelector,
     utilEntitySelector, utilKeybinding, utilTotalExtent, utilGetAllNodes,
@@ -291,6 +292,8 @@ export function modeSelect(context, selectedIDs) {
 
         context.ui().sidebar
             .select(selectedIDs, _newFeature);
+
+        quickAddrMaybeFocus(context, selectedIDs);
 
         context.history()
             .on('change.select', function() {

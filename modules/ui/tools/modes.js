@@ -15,6 +15,7 @@ import { t } from '../../core/localizer';
 import { svgIcon } from '../../svg';
 import { uiTooltip } from '../tooltip';
 import { uiModal } from '../modal';
+import { quickAddrActive, quickAddrSetActive } from '../../core/quick_addr_state';
 import { node2areaActive, node2areaSetActive, node2areaSetMode } from '../../core/node2area_state';
 
 export function uiToolDrawModes(context) {
@@ -278,6 +279,19 @@ export function uiToolQuickdraw(context) {
                        node2areaButton.classed('active', true);
                        modal.close();
                    });
+           });
+
+       var quickAddrButton = wrap
+           .append('button')
+           .attr('class', 'quick-addr bar-button')
+           .attr('title', 'Click a building to start typing its addr:housenumber')
+           .text('Quick Addr')
+           .classed('active', quickAddrActive());
+
+       quickAddrButton
+           .on('click.quick-addr', function() {
+               quickAddrSetActive(!quickAddrActive());
+               quickAddrButton.classed('active', quickAddrActive());
            });
     };
 
